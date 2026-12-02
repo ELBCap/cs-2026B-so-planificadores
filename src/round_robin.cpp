@@ -5,7 +5,7 @@
 
 using namespace std;
 
-bool compararLlegada(const Proceso& a, const Proceso& b) {
+static bool compararLlegada(const Proceso& a, const Proceso& b) {
     if (a.llegada != b.llegada) return a.llegada < b.llegada;
     return a.pid < b.pid;
 }
