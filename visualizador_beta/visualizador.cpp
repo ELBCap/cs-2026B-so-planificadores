@@ -12,10 +12,6 @@
 
 using namespace std;
 
-// ============================================================================
-// VISUALIZADOR INDEPENDIENTE - FASE BETA
-// ============================================================================
-
 namespace {
 
 const vector<string> COLORES_ANSI = {
@@ -286,8 +282,6 @@ void guardarLineaDeTiempoBeta(const string& ruta, const vector<Tramo>& linea) {
 }
 
 /* ============================================================================
- * CÓDIGO ALPHA (EXPERIMENTAL / RESERVADO - COMENTADO)
- * ============================================================================
 
 #include <chrono>
 #include <thread>
