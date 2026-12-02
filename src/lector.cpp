@@ -19,7 +19,7 @@ struct DatosStat {
 };
 
 // Lee /proc/[pid]/stat. Devuelve false si el proceso ya terminó o la línea no se entiende.
-bool leerStat(const string& pid, DatosStat& datos) {
+static bool leerStat(const string& pid, DatosStat& datos) {
     ifstream archivo("/proc/" + pid + "/stat");
     string linea;
     if (!getline(archivo, linea)) return false;
@@ -55,11 +55,11 @@ bool leerStat(const string& pid, DatosStat& datos) {
     return true;
 }
 
-bool usoMasCpu(const DatosStat& x, const DatosStat& y) {
+static bool usoMasCpu(const DatosStat& x, const DatosStat& y) {
     return x.tiempoCpu > y.tiempoCpu;
 }
 
-bool empezoAntes(const DatosStat& x, const DatosStat& y) {
+static bool empezoAntes(const DatosStat& x, const DatosStat& y) {
     return x.inicio < y.inicio;
 }
 
