@@ -7,7 +7,7 @@
 
 using namespace std;
 
-// Lee hasta `cantidad` procesos del sistema desde /proc/[pid]/stat.
+// Lee del sistema, desde /proc/[pid]/stat, los `cantidad` procesos que más CPU usaron.
 //  - rafaga: utime + stime escalado de 1 a 20. Se saltan los procesos con 0.
 //  - llegada: orden según starttime (0, 1, 2, ...).
 //  - prioridad: el valor nice.
