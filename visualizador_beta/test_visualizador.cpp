@@ -28,7 +28,7 @@ int main() {
     cout << ">>> PRUEBA 1: Round Robin (Q=4) sobre ejemplo.csv\n";
     mostrarGanttBeta(lineaRR);
     mostrarTablaBeta(procesos, lineaRR);
-    guardarLineaDeTiempoBeta("salida_beta/test_round_robin.csv", lineaRR);
+    guardarLineaDeTiempoBeta("salida/test_round_robin.csv", lineaRR);
 
     vector<Proceso> procesosConHuecos = {
         {101, "systemd-journald", 2, 4, 0},
@@ -43,7 +43,7 @@ int main() {
     cout << "\n>>> PRUEBA 2: Procesos simulados con huecos IDLE\n";
     mostrarGanttBeta(lineaConHuecos);
     mostrarTablaBeta(procesosConHuecos, lineaConHuecos);
-    guardarLineaDeTiempoBeta("salida_beta/test_idle.csv", lineaConHuecos);
+    guardarLineaDeTiempoBeta("salida/test_idle.csv", lineaConHuecos);
 
     return 0;
 }

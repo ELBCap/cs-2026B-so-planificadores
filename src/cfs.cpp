@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 #include <limits>
 #include <vector>
 
@@ -134,12 +133,6 @@ vector<Tramo> cfs(const vector<Proceso>& procesos) {
             minVruntime = max(minVruntime, actual.vruntime);
         }
     }
-    
-    cout << "[CFS Beta - tramos temporales] ";
-    for (const Tramo& t : tramos) {
-        cout << "[" << t.pid << ":" << t.inicio << "-" << t.fin << "]";
-    }
-    cout << "\n";
 
     return tramos;
 }
