@@ -6,15 +6,15 @@
 
 using namespace std;
 
-struct Nodo {
+struct NodoSrtf {
     int restante;
     int llegada;
     int pid;
     int idx;
 };
 
-struct CompararMin {
-    bool operator()(Nodo a, Nodo b) {
+struct CompararSrtf {
+    bool operator()(NodoSrtf a, NodoSrtf b) {
         if (a.restante != b.restante)
             return a.restante > b.restante;
         if (a.llegada != b.llegada)
@@ -23,7 +23,7 @@ struct CompararMin {
     }
 };
 
-bool compararLlegada(Proceso a, Proceso b) {
+static bool compararLlegada(Proceso a, Proceso b) {
     if (a.llegada != b.llegada)
         return a.llegada < b.llegada;
     return a.pid < b.pid;
@@ -40,12 +40,12 @@ vector<Tramo> srtf(const vector<Proceso>& procesos) {
     }
 
     int tiempo = 0, completados = 0, siguiente = 0;
-    priority_queue<Nodo, vector<Nodo>, CompararMin> cola;
+    priority_queue<NodoSrtf, vector<NodoSrtf>, CompararSrtf> cola;
     vector<Tramo> linea;
 
     while (completados < n) {
         while (siguiente < n && lista[siguiente].llegada <= tiempo) {
-            Nodo nodo = {restante[siguiente], lista[siguiente].llegada, lista[siguiente].pid, siguiente};
+            NodoSrtf nodo = {restante[siguiente], lista[siguiente].llegada, lista[siguiente].pid, siguiente};
             cola.push(nodo);
             siguiente++;
         }
@@ -55,7 +55,7 @@ vector<Tramo> srtf(const vector<Proceso>& procesos) {
             continue;
         }
 
-        Nodo actual = cola.top();
+        NodoSrtf actual = cola.top();
         cola.pop();
         int i = actual.idx;
 
@@ -70,7 +70,7 @@ vector<Tramo> srtf(const vector<Proceso>& procesos) {
         tiempo++;
 
         if (restante[i] > 0) {
-            Nodo volver = {restante[i], lista[i].llegada, lista[i].pid, i};
+            NodoSrtf volver = {restante[i], lista[i].llegada, lista[i].pid, i};
             cola.push(volver);
         } else {
             completados++;
